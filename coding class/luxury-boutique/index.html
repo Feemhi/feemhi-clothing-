@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Boutique</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.155.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-beige text-black font-inter">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#hero">Luxury Boutique</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#collection">Collection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" id="cart-link">
+                            Cart <span class="badge bg-warning text-dark ms-1" id="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section d-flex align-items-center justify-content-center text-center position-relative overflow-hidden">
+        <div class="container d-flex flex-column align-items-center justify-content-center h-100">
+            <h1 class="display-1 fw-bold mb-4 fade-in" style="color: var(--vibrant-gold); text-shadow: 3px 3px 6px rgba(0,0,0,0.7); background: rgba(0,0,0,0.3); padding: 15px 20px; border-radius: 15px; font-family: 'Roboto', sans-serif; font-weight: 700;">Redefine Your Elegance</h1>
+            <p class="lead mb-3 fade-in" style="color: var(--ivory); font-weight: 500; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 10px; font-family: 'Roboto', sans-serif; font-size: 1.2rem;">Luxury Boutique for the Modern Minimalist</p>
+            <p class="mb-5 fade-in" style="color: var(--lavender); font-weight: 400; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); background: rgba(0,0,0,0.1); padding: 8px 12px; border-radius: 8px; font-family: 'Roboto', sans-serif; font-size: 1rem;">Discover timeless pieces crafted with precision and passion, where luxury meets sophistication in every detail.</p>
+            <div class="d-flex justify-content-center gap-3 fade-in">
+                <button class="btn btn-dark btn-lg px-4 py-3 rounded-pill" style="background-color: var(--deep-red); border-color: var(--deep-red); font-family: 'Roboto', sans-serif; font-weight: 500;">Shop Collection</button>
+                <button class="btn btn-outline-dark btn-lg px-4 py-3 rounded-pill" style="color: var(--emerald-green); border-color: var(--emerald-green); font-family: 'Roboto', sans-serif; font-weight: 500;">Explore Lookbook</button>
+            </div>
+        </div>
+        <div class="position-absolute top-50 start-50 translate-middle" id="threejs-container"></div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section id="collection" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4 fw-bold">Our Signature Collection</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card product-card border-0 shadow-sm rounded-3 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Elegant Handbag">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Elegant Handbag</h5>
+                            <p class="card-text text-muted">$2,500</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-outline-dark rounded-pill add-to-cart" data-product="Elegant Handbag" data-price="2500">Add to Cart</button>
+                                <button class="btn btn-dark rounded-pill">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card product-card border-0 shadow-sm rounded-3 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Diamond Ring">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Diamond Ring</h5>
+                            <p class="card-text text-muted">$5,000</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-outline-dark rounded-pill add-to-cart" data-product="Diamond Ring" data-price="5000">Add to Cart</button>
+                                <button class="btn btn-dark rounded-pill">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card product-card border-0 shadow-sm rounded-3 overflow-hidden h-100">
+                        <img src="https://images.unsplash.com/photo-1601762603332-fd61e28b698a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" class="card-img-top" alt="Silk Scarf">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Silk Scarf</h5>
+                            <p class="card-text text-muted">$800</p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-outline-dark rounded-pill add-to-cart" data-product="Silk Scarf" data-price="800">Add to Cart</button>
+                                <button class="btn btn-dark rounded-pill">View Product</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About the Brand -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 fade-in">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-3 shadow" alt="Luxury Boutique Workshop">
+                </div>
+                <div class="col-md-6 fade-in">
+                    <h2 class="display-5 fw-bold mb-4">Designed with Timeless Craftsmanship</h2>
+                    <p class="lead">At our luxury boutique, we believe in creating pieces that transcend trends. Each item is meticulously crafted by skilled artisans, using the finest materials to ensure unparalleled quality and elegance. Our commitment to sustainability and ethical practices ensures that your luxury purchase is as responsible as it is beautiful.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Experience -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 display-4 fw-bold" style="background: linear-gradient(45deg, #d4af37, #f5f5dc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">What Our Clients Say</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Sarah Johnson</h6>
+                                <small class="text-muted">Fashion Designer</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The attention to detail in every piece is extraordinary. This boutique has become my go-to for timeless elegance."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Michael Chen</h6>
+                                <small class="text-muted">Art Director</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"Exceptional quality and customer service. Every purchase feels like an investment in luxury."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card p-4 rounded-3 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold">Emma Rodriguez</h6>
+                                <small class="text-muted">Interior Designer</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The craftsmanship and design philosophy here are unmatched. A true luxury experience."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="newsletter-section py-5 text-white text-center">
+        <div class="container">
+            <h2 class="display-4 fw-bold mb-4">Stay Updated with the Latest Drops</h2>
+            <p class="lead mb-4">Be the first to know about new collections and exclusive offers.</p>
+            <form id="newsletter-form" class="row g-3 justify-content-center">
+                <div class="col-md-6">
+                    <input type="email" class="form-control form-control-lg rounded-pill" placeholder="Enter your email" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-warning btn-lg rounded-pill px-4">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Luxury Boutique</h5>
+                    <p>Redefining elegance through timeless craftsmanship and modern design.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#hero" class="text-decoration-none text-white-50">Home</a></li>
+                        <li><a href="#collection" class="text-decoration-none text-white-50">Collection</a></li>
+                        <li><a href="#about" class="text-decoration-none text-white-50">About</a></li>
+                        <li><a href="#contact" class="text-decoration-none text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold mb-3">Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white-50 fs-4"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white-50 fs-4"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white-50 fs-4"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-white-50">&copy; 2023 Luxury Boutique. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button id="dark-mode-toggle" class="btn btn-outline-light rounded-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="btn btn-dark rounded-circle position-fixed bottom-0 end-0 m-4 d-none" style="width: 50px; height: 50px; z-index: 1050;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18,15 12,9 6,15"></polyline>
+        </svg>
+    </button>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chatbot-widget" class="position-fixed bottom-0 end-0 m-4" style="z-index: 1060;">
+        <button id="chatbot-toggle" class="btn btn-primary rounded-circle" style="width: 60px; height: 60px; background-color: var(--deep-red); border-color: var(--deep-red);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbot-modal" class="modal fade" tabindex="-1" aria-labelledby="chatbotModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-end">
+            <div class="modal-content" style="border-radius: 15px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <div class="modal-header" style="background: linear-gradient(135deg, var(--deep-red), var(--emerald-green)); color: white; border-radius: 15px 15px 0 0;">
+                    <h5 class="modal-title" id="chatbotModalLabel">Luxury Boutique Assistant</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="chat-messages" style="height: 300px; overflow-y: auto; background-color: #f8f9fa;">
+                    <div class="message bot-message mb-3">
+                        <div class="d-flex align-items-start">
+                            <div class="me-2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                            </div>
+                            <div class="bg-white p-2 rounded-3 shadow-sm">
+                                <small class="text-muted">Bot</small>
+                                <p class="mb-0">Hello! I'm your luxury boutique assistant. How can I help you today?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="input-group">
+                        <input type="text" id="chat-input" class="form-control" placeholder="Type your message..." style="border-radius: 20px 0 0 20px;">
+                        <button class="btn btn-primary" id="send-message" style="border-radius: 0 20px 20px 0; background-color: var(--deep-red); border-color: var(--deep-red);">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
